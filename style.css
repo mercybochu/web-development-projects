@@ -1,0 +1,111 @@
+:root {
+  --bg-color: #ffffff;
+  --text-color: #222;
+  --card-color: #f4f4f4;
+  --nav-color: #4a90e2;
+}
+
+.dark-mode {
+  --bg-color: #121212;
+  --text-color: #ffffff;
+  --card-color: #1e1e1e;
+  --nav-color: #222;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: 0.3s;
+}
+
+/* Navbar using Flexbox */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--nav-color);
+  color: white;
+  padding: 15px 30px;
+  flex-wrap: wrap;
+}
+
+.navbar nav {
+  display: flex;
+  gap: 20px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+}
+
+#theme-btn {
+  padding: 8px 12px;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+/* Grid Layout */
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 30px;
+}
+
+.hero {
+  grid-column: span 2;
+  text-align: center;
+  padding: 40px;
+  background: var(--card-color);
+  border-radius: 10px;
+}
+
+.card {
+  background: var(--card-color);
+  padding: 25px;
+  border-radius: 10px;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    grid-column: span 1;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .navbar nav {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+}
